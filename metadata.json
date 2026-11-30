@@ -1,0 +1,6 @@
+{
+  "name": "Speak2Learn",
+  "description": "Voice-first, multilingual AI tutor that helps students learn concepts naturally in their preferred language.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

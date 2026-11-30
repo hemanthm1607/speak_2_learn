@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  html.text-scale-lg {
+    font-size: 17.5px;
+  }
+
+  html.text-scale-xl {
+    font-size: 19px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #2dd4bf;
+  }
+
+  html.enhanced-focus :focus-visible {
+    outline-width: 3px;
+    outline-offset: 3px;
+  }
+
+  html.high-contrast body {
+    color: #020617;
+  }
+
+  html.high-contrast .text-slate-600,
+  html.high-contrast .text-slate-500 {
+    color: #0f172a;
+  }
+
+  html.high-contrast .border-slate-200 {
+    border-color: #64748b;
+  }
+
+  html.high-contrast.dark body {
+    color: #ffffff;
+  }
+
+  html.high-contrast.dark .dark\:text-slate-400,
+  html.high-contrast.dark .dark\:text-slate-300 {
+    color: #f8fafc;
+  }
+
+  html.high-contrast.dark .dark\:border-slate-800 {
+    border-color: #94a3b8;
+  }
+}
+
+@keyframes voiceBarPulse {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes orbBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.voice-bar {
+  transform-origin: center;
+  animation: voiceBarPulse 0.85s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.blint-orb-active {
+  animation: orbBreathe 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .voice-bar,
+  .blint-orb-active {
+    animation: none;
+    transform: none;
+  }
+}
+
+html.reduce-motion,
+html.reduce-motion * {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
